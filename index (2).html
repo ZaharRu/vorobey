@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Помогите воробьям в парке — памятка и 3D-печать</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --card: #ffffff;
+      --text: #1f2922;
+      --muted: #526157;
+      --green: #2b7a4b;
+      --green-light: #e7f4ec;
+      --red: #b93829;
+      --red-light: #fdeceb;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --border: #dfe7e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 16px;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #2b7a4b, #1e5936);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(30, 89, 54, 0.15);
+    }
+    header h1 {
+      font-size: 1.5rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    p { margin-bottom: 10px; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    li {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    .yes-list li {
+      background: var(--green-light);
+      border-left: 4px solid var(--green);
+    }
+    .no-list li {
+      background: var(--red-light);
+      border-left: 4px solid var(--red);
+    }
+    .3d-card {
+      background: #fffdf7;
+      border: 2px solid #f59e0b;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #d97706;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 14px;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
+    }
+    .btn-secondary {
+      background: var(--green);
+      box-shadow: 0 3px 8px rgba(43, 122, 75, 0.2);
+      margin-top: 10px;
+    }
+    .note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 12px 0 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🐦 Спасибо, что помогаете воробьям!</h1>
+      <p>Вы у народной кормушки. Узнайте, чем можно угостить птиц без вреда для их здоровья и как присоединиться к акции.</p>
+    </header>
+
+    <div class="card">
+      <h2>✅ Чем можно кормить воробьёв</h2>
+      <ul class="yes-list">
+        <li><strong>Нежареные семена подсолнечника</strong> — главный источник энергии в холода.</li>
+        <li><strong>Просо, овёс, пшеница и ячмень</strong> — основа природного зернового рациона.</li>
+        <li><strong>Сушёные ягоды и кусочки яблока</strong> — рябина, боярышник, несладкие сухофрукты.</li>
+        <li><strong>Несолёное сало или сливочное масло</strong> — в сильные морозы помогает птицам согреться.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>⛔ Что смертельно опасно</h2>
+      <ul class="no-list">
+        <li><strong>Любой хлеб (особенно чёрный и свежий)</strong> — вызывает брожение и гибель птиц.</li>
+        <li><strong>Солёное, жареное, сладкое и копчёное</strong> — семечки с солью, чипсы, печенье разрушают печень и почки.</li>
+        <li><strong>Пшено (очищенное просо)</strong> — без оболочки быстро окисляется и становится токсичным.</li>
+        <li><strong>Испорченные или заплесневелые крупы</strong> — вызывают тяжёлые отравления.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🌳 Зачем воробьи нужны нашему парку?</h2>
+      <p>Многие думают, что воробьи питаются только крошками, но <strong>своих птенцов они выкармливают исключительно насекомыми</strong>.</p>
+      <p>За один сезон одна пара воробьёв уничтожает тысячи гусениц, тли, жуков-листоедов и комаров, спасая деревья и кусты в парке от гибели без всякой химии. Помогая воробьям пережить зиму, мы защищаем зелёный парк для себя.</p>
+    </div>
+
+    <div class="card 3d-card">
+      <span class="badge">🖨️ У вас есть 3D-принтер?</span>
+      <h2>Присоединяйтесь к эстафете кормушек!</h2>
+      <p>Эта кормушка напечатана на обычном домашнем 3D-принтере. Если у вас или ваших друзей есть 3D-принтер — <strong>распечатайте такую же кормушку и повесьте её в своём дворе или парке!</strong></p>
+      <p>Пожалуйста, расскажите об этой идее знакомым 3D-печатникам или поделитесь ссылкой в чатах района: чем больше таких точек поддержки появится в городе, тем больше птиц переживёт зиму.</p>
+      <a class="btn" href="https://makerworld.com/ru/models/1072341-bird-feeder?from=search#profileId-1494274" target="_blank" rel="noopener">📥 Скачать 3D-модель кормушки (MakerWorld)</a>
+      <a class="btn btn-secondary" href="https://zaharru.github.io/vorobey/" onclick="if(navigator.share){navigator.share({title:'Помогите воробьям в парке',url:'https://zaharru.github.io/vorobey/'});return false;}">📤 Поделиться этой памяткой с друзьями</a>
+      <p class="note">Совет по печати: лучше использовать пластик PETG или ASA — он не боится мороза, влаги и солнца.</p>
+    </div>
+
+    <footer>
+      Сделано с заботой о природе города • Пополняйте кормушку понемногу, но регулярно
+    </footer>
+  </div>
+</body>
+</html>
