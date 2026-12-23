@@ -3,106 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Покормите воробьёв — памятка и 3D-печать</title>
+  <title>Покормите воробьёв правильно — Памятка и 3D-печать</title>
   <style>
-    :root {
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --text: #1c2620;
-      --muted: #55635a;
-      --green: #267346;
-      --green-bg: #e8f5ed;
-      --red: #b8332a;
-      --red-bg: #fdeceb;
-      --amber: #d97706;
-      --amber-bg: #fffbeb;
-      --amber-border: #f59e0b;
-      --border: #dfe6e1;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background: #f4f7f5;
+      color: #1c2620;
       line-height: 1.55;
       padding: 16px;
     }
     .container {
-      max-width: 600px;
+      max-width: 560px;
       margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.06);
     }
     .hero {
-      background: linear-gradient(135deg, #2b7a4b, #1d5734);
+      background: linear-gradient(135deg, #2d7a4d 0%, #1d5735 100%);
       color: #ffffff;
-      padding: 24px 20px;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(29, 87, 52, 0.16);
+      padding: 28px 22px;
+      text-align: center;
     }
     .hero h1 {
-      font-size: 1.45rem;
-      line-height: 1.25;
+      font-size: 24px;
+      font-weight: 800;
       margin-bottom: 8px;
+      line-height: 1.25;
     }
     .hero p {
-      font-size: 0.95rem;
-      opacity: 0.93;
+      font-size: 15px;
+      opacity: 0.92;
     }
-    .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    .section {
+      padding: 22px;
+      border-bottom: 1px solid #edf2ef;
     }
+    .section:last-child { border-bottom: none; }
     h2 {
-      font-size: 1.18rem;
-      margin-bottom: 12px;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      text-transform: uppercase;
+    .card-good {
+      background: #eef9f1;
+      border-left: 4px solid #28a745;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
     }
-    .tag-yes { background: var(--green-bg); color: var(--green); }
-    .tag-no { background: var(--red-bg); color: var(--red); }
+    .card-bad {
+      background: #fdf0f0;
+      border-left: 4px solid #dc3545;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
     ul {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
     }
     li {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      margin-bottom: 8px;
+      font-size: 15px;
     }
-    .list-yes li {
-      background: var(--green-bg);
-      border-left: 4px solid var(--green);
+    li:last-child { margin-bottom: 0; }
+    .eco-text {
+      font-size: 15px;
+      color: #34423a;
+      margin-bottom: 10px;
     }
-    .list-no li {
-      background: var(--red-bg);
-      border-left: 4px solid var(--red);
+    .maker-box {
+      background: #fff9eb;
+      border: 2px solid #f5c249;
+      border-radius: 16px;
+      padding: 20px;
     }
-    p { margin-bottom: 10px; font-size: 0.96rem; }
-    p:last-child { margin-bottom: 0; }
-    .card-3d {
-      background: var(--amber-bg);
-      border: 2px solid var(--amber-border);
-    }
-    .badge-3d {
+    .badge {
       display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.8rem;
+      background: #f5c249;
+      color: #4a3500;
+      font-size: 12px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 20px;
@@ -112,31 +96,52 @@
       display: block;
       width: 100%;
       text-align: center;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
       padding: 14px 16px;
       border-radius: 12px;
-      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 12px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: #e67e22;
       color: #ffffff;
-      background: var(--amber);
-      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.25);
+    }
+    .btn-secondary {
+      background: #2b7a78;
+      color: #ffffff;
     }
     .btn-share {
-      background: var(--green);
-      box-shadow: 0 3px 8px rgba(38, 115, 70, 0.2);
-      margin-top: 10px;
+      background: #2d7a4d;
+      color: #ffffff;
     }
-    .hint {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 10px;
+    .tip {
+      font-size: 13px;
+      color: #635326;
+      margin-top: 12px;
     }
-    footer {
+    .qr-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed #e0c57b;
       text-align: center;
-      font-size: 0.84rem;
-      color: var(--muted);
-      padding: 8px 0 24px;
+    }
+    .qr-box img {
+      display: block;
+      margin: 8px auto;
+      border-radius: 8px;
+      border: 1px solid #e6d7a8;
+    }
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 13px;
+      color: #708076;
+      background: #f9fbfa;
     }
   </style>
 </head>
@@ -144,47 +149,76 @@
   <div class="container">
     <div class="hero">
       <h1>Привет! Это кормушка для воробьёв 🐦</h1>
-      <p>Спасибо, что остановились. Узнайте, как угостить птиц с пользой для их здоровья и природы нашего парка.</p>
+      <p>Спасибо, что заглянули. Узнайте, чем можно угостить птиц, чтобы им не навредить.</p>
     </div>
 
-    <div class="card">
-      <h2><span class="tag tag-yes">Можно</span> Чем кормить?</h2>
-      <ul class="list-yes">
-        <li><strong>Нежареные семечки подсолнечника</strong> — главный источник энергии зимой (обязательно несолёные!).</li>
-        <li><strong>Просо и овёс</strong> — любимое природное зерно воробьёв (не пшено без шелухи!).</li>
-        <li><strong>Дробленый арахис или грецкий орех</strong> — только сырые и без соли.</li>
-        <li><strong>Сушёные ягоды и кусочки яблок</strong> — отличная витаминная добавка.</li>
-      </ul>
+    <div class="section">
+      <h2>🥣 Как кормить правильно</h2>
+      <div class="card-good">
+        <ul>
+          <li>✅ <strong>Сырые семена подсолнечника</strong> — нежареные и без соли (лучший корм).</li>
+          <li>✅ <strong>Просо, овёс, перловка, несолёное сало</strong> — отличная энергия в холода.</li>
+          <li>✅ <strong>Сушёные ягоды и крошки белого подсушенного хлеба</strong> — в небольшом количестве.</li>
+        </ul>
+      </div>
+      <div class="card-bad">
+        <ul>
+          <li>❌ <strong>Чёрный (ржаной) хлеб и свежая сдоба</strong> — вызывают брожение и гибель птиц.</li>
+          <li>❌ <strong>Жареное, солёное, сладкое, копчёное</strong> — разрушает печень и почки.</li>
+          <li>❌ <strong>Пшено (очищенное)</strong> — на воздухе жир на его поверхности быстро окисляется и становится токсичным.</li>
+        </ul>
+      </div>
     </div>
 
-    <div class="card">
-      <h2><span class="tag tag-no">Нельзя</span> Что опасно для птиц?</h2>
-      <ul class="list-no">
-        <li><strong>Хлеб и выпечка</strong> — вызывают брожение и закупорку желудка, особенно опасен чёрный хлеб.</li>
-        <li><strong>Солёное, жареное и копчёное</strong> — чипсы, сухарики и жареные семечки разрушают почки и печень птиц.</li>
-        <li><strong>Пшено (очищенное)</strong> — на воздухе жир на его поверхности быстро окисляется и становится токсичным.</li>
-      </ul>
-    </div>
-
-    <div class="card">
+    <div class="section">
       <h2>🌳 Почему воробьи важны для людей?</h2>
-      <p>Взрослые воробьи едят семена, но <strong>своих птенцов они выкармливают исключительно насекомыми</strong>.</p>
-      <p>За одно лето одна семья воробьёв уничтожает тысячи гусениц, тли, комаров и жуков-вредителей, спасая деревья и кусты нашего парка от гибели без всякой химии. Помогая воробьям пережить зиму, мы защищаем зелёный город для себя.</p>
+      <p class="eco-text"><strong>Взрослые воробьи едят семена, но своих птенцов они выкармливают исключительно насекомыми.</strong></p>
+      <p class="eco-text">За одно лето одна семья воробьёв уничтожает тысячи гусениц, тли, комаров и жуков-вредителей, спасая деревья и кусты нашего парка от гибели без всякой химии. Помогая воробьям пережить зиму, мы защищаем зелёный город для себя.</p>
     </div>
 
-    <div class="card card-3d">
-      <span class="badge-3d">🖨️ У вас есть 3D-принтер?</span>
-      <h2>Поддержите эстафету кормушек!</h2>
-      <p>Эта кормушка напечатана на домашнем 3D-принтере. Если у вас или ваших друзей есть 3D-принтер — <strong>скачайте 3D-модель, распечатайте такую же кормушку и повесьте в своём дворе или парке!</strong></p>
-      <p>Пожалуйста, поделитесь этой идеей в районных чатах или со знакомыми 3D-печатниками: чем больше таких точек помощи появится в городе, тем больше птиц переживёт зиму.</p>
-      <a class="btn" href="https://makerworld.com/ru/models/1072341-bird-feeder?from=search#profileId-1494274" target="_blank" rel="noopener">📥 Скачать 3D-модель кормушки (.STL / .3MF)</a>
-      <a class="btn btn-share" href="https://zaharru.github.io/vorobey/" onclick="if(navigator.share){navigator.share({title:'Покормите воробьёв — памятка и 3D-печать',url:'https://zaharru.github.io/vorobey/'});return false;}">📤 Поделиться этой страницей</a>
-      <p class="hint">Совет для печати: используйте пластик PETG или ASA — он не боится мороза, солнца и дождя.</p>
+    <div class="section">
+      <div class="maker-box">
+        <span class="badge">⚙️ У вас есть 3D-принтер?</span>
+        <h2>Поддержите эстафету кормушек!</h2>
+        <p class="eco-text">Эта кормушка напечатана на домашнем 3D-принтере. Если у вас или ваших друзей есть 3D-принтер — <strong>скачайте 3D-модели прямо с этой страницы</strong>, распечатайте такой же комплект под литровую бутылку и повесьте в своём дворе или парке!</p>
+        <p class="eco-text">Пожалуйста, поделитесь этой идеей в районных чатах или со знакомыми 3D-печатниками: чем больше таких точек помощи появится в городе, тем больше птиц переживёт зиму.</p>
+
+        <a class="btn btn-primary" href="kormushka.stl" download="kormushka.stl">📥 1. Скачать 3D-модель кормушки (.STL)</a>
+        <a class="btn btn-secondary" href="kolokol_vorobey.stl" download="kolokol_vorobey.stl">☂️ 2. Скачать купол-крышу от дождя (.STL)</a>
+        <button class="btn btn-share" onclick="sharePage()">📲 Поделиться этой страницей</button>
+
+        <p class="tip">Совет для печати: используйте пластик <strong>PETG</strong> или <strong>ASA</strong> — он не боится мороза, солнца и дождя. Купол-крыша печатается без поддержек.</p>
+
+        <div class="qr-box">
+          <div style="font-size:13px;font-weight:700;color:#4a3500;">Покажите этот QR-код друзьям в парке:</div>
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAIAAABkZftOAAAExklEQVR42u3dQW7cMAxA0brw/a88WXfhKEpJk7TfWxczjjsfMkBIPj6fzx/gXn/dAhAeCA8QHggPEB4IDxAeCA8QHggPhAcID4QHCA+EBwgPhAcID4QHwgOEB8IDhAfCA4QHwgOEB8ID4QHCg+c5s7/gOI4RN2L3PYFXf1fU52RfZ9X9fOrvwYoHHjUB4YHwQHiA8EB4QLCz6ouz5yRXouZI2XOqKZ8f9f84/fdgxQOPmoDwQHggPEB4IDwg2NntgrLnVN2u5+rzo+Zp2XOqqH2JU34PVjzwqAkID4QHCA+EB8IDbnK6Bd+Lmo/tzruyPz/7/mDFA+EBwgPhgfAA4YHwgP9ijvdLu/O33XlX9udPeU+dFQ8QHggPEB4IDxAeCA9eqt0cb8r+rqrzJKv21+2e/zn9vXlWPBAeIDwQHiA8EB4gPChWNsebsh8s6jzMt/37p/4erHggPEB4IDxAeCA8EB5wk/Q53lP3U2XPnbp9ftT1eJ+eFQ+EB8IDhAfCA4QHwgN+5Mieq2TPf6r2cUVdT7f32mWfC1r1vd3mh1Y8EB4IDxAeCA8QHggPWBizH69qLjRd1Zy26hzOqLlo9n2z4oFHTRAeIDwQHiA8EB6wkD7Hy57zZM9tnrqvrNu+taj7POU9e1Y8EB4IDxAeCA8QHggPWDieul+r27yram5WdQ7nU/8frXjgURMQHggPEB4ID4QH3GTMuZpRprxPr9t787K/t2ou6lxN8KgJCA+EBwgPhAcID5oqO1dzV9RcJXueFnUfdq+n23mY3c697HY9VjwQHggPEB4IDxAeCA9YOKu+uGo+tns9Ve/Hq9q/99T9k93em2fFA+GB8ADhgfAA4YHwgIVjytym27mLu6r2g3Xbh5atar+lFQ88agLCA+GB8ADhgfCAYGPO1ZyyL2v6e/Cq9klW3QfvxwOPmoDwQHiA8EB4gPCgqfQ5XvY+uredM7l7n7Pfy9ft/XhT3tdnxQPhgfAA4YHwAOGB8ICF9HM1s+djVXO/7L93ynXufn6U7P179uOBR01AeCA8QHggPEB4UKxsP17V/req/XW7f2+38zarrj/79+P9eOBRExAeCA8QHggPEB401W4/XtU5h1eirrPb/sDsv7fq/8WKBwgPhAfCA4QHwgOEBw9xTJ+HpN+g4fOr7HM+o64z6vqj/r+cqwkeNQHhgfAA4YHwAOFBsfRzNbvNwa5kn8fYbf9e1bmmVdff7XdoxQPhgfAA4YHwAOGB8IAFc7yFbvvZqvahdTs/s2p/oxUPPGoCwgPhAcID4YHwgJu0m+NN2f+W/b64qvMtp+yXi5rXVf3erHggPBAeIDwQHiA8EB6wUDbHm3L+4e71V82XptzPbvsVq+Z7VjzwqAnCA4QHwgOEB8IDFo63vf8NrHggPEB4IDxAeCA8QHggPEB4IDwQHiA8EB4gPBAeIDwQHiA8EB4IDxAeCA8QHggPEB4IDxAeCA+EBwgPhAek+ALKbRKPfyKEdwAAAABJRU5ErkJggg==" alt="QR-код: Покормите воробьёв" width="160" height="160">
+          <div style="font-size:12px;color:#635326;">https://github.io</div>
+        </div>
+      </div>
     </div>
 
-    <footer>
+    <div class="footer">
       Сделано с заботой о природе города • Насыпайте корм понемногу, но регулярно
-    </footer>
+    </div>
   </div>
+
+  <script>
+    function sharePage() {
+      const url = "https://github.io";
+      if (navigator.share) {
+        navigator.share({
+          title: "Покормите воробьёв — памятка и 3D-печать кормушки",
+          text: "Как правильно кормить воробьёв и скачать 3D-модели кормушки для печати:",
+          url: url
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url).then(() => {
+          alert("Ссылка скопирована! Отправьте её в чат или друзьям: " + url);
+        }).catch(() => {
+          prompt("Скопируйте ссылку на страницу:", url);
+        });
+      }
+    }
+  </script>
 </body>
 </html>
